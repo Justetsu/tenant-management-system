@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.karinushi.KarinushiMapper">
+<resultMap id="BaseResultMap" type="com.example.demo.entity.karinushi.Karinushi">
+
+<id column="KARINUSHI_ID" jdbcType="INTEGER" property="karinushiId" />
+<result column="KARINUSHIMEI" jdbcType="VARCHAR" property="karinushimei" />
+<result column="MEIFURIKANA" jdbcType="VARCHAR" property="meifurikana" />
+<result column="SEIBETU" jdbcType="INTEGER" property="seibetu" />
+<result column="KOKUSEKI" jdbcType="VARCHAR" property="kokuseki" />
+<result column="TANJYOUBI" property="tanjyoubi" jdbcType="DATE" javaType="java.time.LocalDate"/>
+<result column="SYOKUGYOU" jdbcType="VARCHAR" property="syokugyou" />
+<result column="KINMUSAKI" jdbcType="VARCHAR" property="kinmusaki" />
+<result column="YUBINBANGO" jdbcType="VARCHAR" property="yubinbango" />
+<result column="JUSYO" jdbcType="VARCHAR" property="jusyo" />
+<result column="DENWABANGO" jdbcType="VARCHAR" property="denwabango" />
+<result column="MAIL" jdbcType="VARCHAR" property="mail" />
+<result column="MIBUNSYOUMESYO" jdbcType="VARCHAR" property="mibunsyoumesyo" />
+<result column="KINKYURENRAKUSAKI" jdbcType="VARCHAR" property="kinkyurenrakusaki" />
+<result column="KINKYURENRAKUDENWA" jdbcType="VARCHAR" property="kinkyurenrakudenwa" />
+<result column="RONRISAKUJYO_FLAG" jdbcType="INTEGER" property="ronrisakujyoFlag" />
+</resultMap>
+<sql id="Example_Where_Clause">
+
+<where>
+<foreach collection="oredCriteria" item="criteria" separator="or">
+<if test="criteria.valid">
+<trim prefix="(" prefixOverrides="and" suffix=")">
+<foreach collection="criteria.criteria" item="criterion">
+<choose>
+<when test="criterion.noValue">
+and ${criterion.condition}
+</when>
+<when test="criterion.singleValue">
+and ${criterion.condition} #{criterion.value}
+</when>
+<when test="criterion.betweenValue">
+and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+</when>
+<when test="criterion.listValue">
+and ${criterion.condition}
+<foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+#{listItem}
+</foreach>
+</when>
+</choose>
+</foreach>
+</trim>
+</if>
+</foreach>
+</where>
+</sql>
+<sql id="Update_By_Example_Where_Clause">
+
+<where>
+<foreach collection="example.oredCriteria" item="criteria" separator="or">
+<if test="criteria.valid">
+<trim prefix="(" prefixOverrides="and" suffix=")">
+<foreach collection="criteria.criteria" item="criterion">
+<choose>
+<when test="criterion.noValue">
+and ${criterion.condition}
+</when>
+<when test="criterion.singleValue">
+and ${criterion.condition} #{criterion.value}
+</when>
+<when test="criterion.betweenValue">
+and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+</when>
+<when test="criterion.listValue">
+and ${criterion.condition}
+<foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+#{listItem}
+</foreach>
+</when>
+</choose>
+</foreach>
+</trim>
+</if>
+</foreach>
+</where>
+</sql>
+<sql id="Base_Column_List">
+
+KARINUSHI_ID, KARINUSHIMEI, MEIFURIKANA, SEIBETU, KOKUSEKI, TANJYOUBI, SYOKUGYOU, 
+KINMUSAKI, YUBINBANGO, JUSYO, DENWABANGO, MAIL, MIBUNSYOUMESYO, KINKYURENRAKUSAKI, 
+KINKYURENRAKUDENWA, RONRISAKUJYO_FLAG
+</sql>
+
+ <select id="countAll" resultType="int">
+    SELECT COUNT(*) FROM karinushi
+  </select>
+  
+  
+ <select id="findAll" resultType="com.example.demo.entity.karinushi.Karinushi">
+    SELECT
+      karinushi_id        AS karinushiId,
+      karinushimei,
+      meifurikana,
+      seibetu,
+      kokuseki,
+      tanjyoubi,
+      syokugyou,
+      kinmusaki,
+      yubinbango,
+      jusyo,
+      denwabango,
+      mail,
+      mibunsyoumesyo,
+      kinkyurenrakusaki,
+      kinkyurenrakudenwa,
+      ronrisakujyo_flag   AS ronrisakujyoFlag
+    FROM karinushi
+  </select>
+
+
+
+<select id="selectByExample" parameterType="com.example.demo.entity.karinushi.KarinushiExample" resultMap="BaseResultMap">
+
+select
+<if test="distinct">
+distinct
+</if>
+<include refid="Base_Column_List" />
+from karinushi
+<if test="_parameter != null">
+<include refid="Example_Where_Clause" />
+</if>
+<if test="orderByClause != null">
+order by ${orderByClause}
+</if>
+</select>
+<select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+
+select 
+<include refid="Base_Column_List" />
+from karinushi
+where KARINUSHI_ID = #{karinushiId,jdbcType=INTEGER}
+</select>
+<delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+
+delete from karinushi
+where KARINUSHI_ID = #{karinushiId,jdbcType=INTEGER}
+</delete>
+<delete id="deleteByExample" parameterType="com.example.demo.entity.karinushi.KarinushiExample">
+
+delete from karinushi
+<if test="_parameter != null">
+<include refid="Example_Where_Clause" />
+</if>
+</delete>
+<insert id="insert" parameterType="com.example.demo.entity.karinushi.Karinushi">
+
+insert into karinushi (KARINUSHI_ID, KARINUSHIMEI, MEIFURIKANA, 
+SEIBETU, KOKUSEKI, TANJYOUBI, 
+SYOKUGYOU, KINMUSAKI, YUBINBANGO, 
+JUSYO, DENWABANGO, MAIL, 
+MIBUNSYOUMESYO, KINKYURENRAKUSAKI, KINKYURENRAKUDENWA, 
+RONRISAKUJYO_FLAG)
+values (#{karinushiId,jdbcType=INTEGER}, #{karinushimei,jdbcType=VARCHAR}, #{meifurikana,jdbcType=VARCHAR}, 
+#{seibetu,jdbcType=INTEGER}, #{kokuseki,jdbcType=VARCHAR}, #{tanjyoubi,jdbcType=DATE}, 
+#{syokugyou,jdbcType=VARCHAR}, #{kinmusaki,jdbcType=VARCHAR}, #{yubinbango,jdbcType=VARCHAR}, 
+#{jusyo,jdbcType=VARCHAR}, #{denwabango,jdbcType=VARCHAR}, #{mail,jdbcType=VARCHAR}, 
+#{mibunsyoumesyo,jdbcType=VARCHAR}, #{kinkyurenrakusaki,jdbcType=VARCHAR}, #{kinkyurenrakudenwa,jdbcType=VARCHAR}, 
+#{ronrisakujyoFlag,jdbcType=INTEGER})
+
+
+</insert>
+<insert id="insertSelective" parameterType="com.example.demo.entity.karinushi.Karinushi">
+
+insert into karinushi
+<trim prefix="(" suffix=")" suffixOverrides=",">
+<if test="karinushiId != null">
+KARINUSHI_ID,
+</if>
+<if test="karinushimei != null">
+KARINUSHIMEI,
+</if>
+<if test="meifurikana != null">
+MEIFURIKANA,
+</if>
+<if test="seibetu != null">
+SEIBETU,
+</if>
+<if test="kokuseki != null">
+KOKUSEKI,
+</if>
+<if test="tanjyoubi != null">
+TANJYOUBI,
+</if>
+<if test="syokugyou != null">
+SYOKUGYOU,
+</if>
+<if test="kinmusaki != null">
+KINMUSAKI,
+</if>
+<if test="yubinbango != null">
+YUBINBANGO,
+</if>
+<if test="jusyo != null">
+JUSYO,
+</if>
+<if test="denwabango != null">
+DENWABANGO,
+</if>
+<if test="mail != null">
+MAIL,
+</if>
+<if test="mibunsyoumesyo != null">
+MIBUNSYOUMESYO,
+</if>
+<if test="kinkyurenrakusaki != null">
+KINKYURENRAKUSAKI,
+</if>
+<if test="kinkyurenrakudenwa != null">
+KINKYURENRAKUDENWA,
+</if>
+<if test="ronrisakujyoFlag != null">
+RONRISAKUJYO_FLAG,
+</if>
+</trim>
+<trim prefix="values (" suffix=")" suffixOverrides=",">
+<if test="karinushiId != null">
+#{karinushiId,jdbcType=INTEGER},
+</if>
+<if test="karinushimei != null">
+#{karinushimei,jdbcType=VARCHAR},
+</if>
+<if test="meifurikana != null">
+#{meifurikana,jdbcType=VARCHAR},
+</if>
+<if test="seibetu != null">
+#{seibetu,jdbcType=INTEGER},
+</if>
+<if test="kokuseki != null">
+#{kokuseki,jdbcType=VARCHAR},
+</if>
+<if test="tanjyoubi != null">
+#{tanjyoubi,jdbcType=DATE},
+</if>
+<if test="syokugyou != null">
+#{syokugyou,jdbcType=VARCHAR},
+</if>
+<if test="kinmusaki != null">
+#{kinmusaki,jdbcType=VARCHAR},
+</if>
+<if test="yubinbango != null">
+#{yubinbango,jdbcType=VARCHAR},
+</if>
+<if test="jusyo != null">
+#{jusyo,jdbcType=VARCHAR},
+</if>
+<if test="denwabango != null">
+#{denwabango,jdbcType=VARCHAR},
+</if>
+<if test="mail != null">
+#{mail,jdbcType=VARCHAR},
+</if>
+<if test="mibunsyoumesyo != null">
+#{mibunsyoumesyo,jdbcType=VARCHAR},
+</if>
+<if test="kinkyurenrakusaki != null">
+#{kinkyurenrakusaki,jdbcType=VARCHAR},
+</if>
+<if test="kinkyurenrakudenwa != null">
+#{kinkyurenrakudenwa,jdbcType=VARCHAR},
+</if>
+<if test="ronrisakujyoFlag != null">
+#{ronrisakujyoFlag,jdbcType=INTEGER},
+</if>
+</trim>
+</insert>
+<select id="countByExample" parameterType="com.example.demo.entity.karinushi.KarinushiExample" resultType="java.lang.Long">
+
+select count(*) from karinushi
+<if test="_parameter != null">
+<include refid="Example_Where_Clause" />
+</if>
+</select>
+
+<select id="selectDistinctKokuseki" resultType="string">
+  SELECT DISTINCT KOKUSEKI
+  FROM karinushi
+  WHERE KOKUSEKI IS NOT NULL AND KOKUSEKI != ''
+  ORDER BY KOKUSEKI
+</select>
+
+<select id="findWithFilters" parameterType="map"
+        resultType="com.example.demo.entity.karinushi.Karinushi">
+  SELECT
+    karinushi_id        AS karinushiId,
+    karinushimei,
+    meifurikana,
+    seibetu,
+    kokuseki,
+    tanjyoubi,
+    syokugyou,
+    kinmusaki,
+    yubinbango,
+    jusyo,
+    denwabango,
+    mail,
+    mibunsyoumesyo,
+    kinkyurenrakusaki,
+    kinkyurenrakudenwa,
+    ronrisakujyo_flag   AS ronrisakujyoFlag
+  FROM karinushi
+  <where>
+    <if test="karinushimei != null and karinushimei != ''">
+      AND KARINUSHIMEI LIKE CONCAT('%', #{karinushimei}, '%')
+    </if>
+    <if test="seibetu != null">
+      AND SEIBETU = #{seibetu}
+    </if>
+    <if test="kokuseki != null and kokuseki != ''">
+      AND KOKUSEKI = #{kokuseki}
+    </if>
+    <if test="jusyo != null and jusyo != ''">
+      AND JUSYO LIKE CONCAT('%', #{jusyo}, '%')
+    </if>
+    <if test="kinmusaki != null and kinmusaki != ''">
+      AND KINMUSAKI LIKE CONCAT('%', #{kinmusaki}, '%')
+    </if>
+  </where>
+</select>
+
+<select id="findDistinctKokuseki" resultType="string">
+  SELECT DISTINCT KOKUSEKI
+  FROM karinushi
+  WHERE KOKUSEKI IS NOT NULL AND KOKUSEKI != ''
+  ORDER BY KOKUSEKI
+</select>
+
+
+<update id="updateByExampleSelective" parameterType="map">
+
+update karinushi
+<set>
+<if test="row.karinushiId != null">
+KARINUSHI_ID = #{row.karinushiId,jdbcType=INTEGER},
+</if>
+<if test="row.karinushimei != null">
+KARINUSHIMEI = #{row.karinushimei,jdbcType=VARCHAR},
+</if>
+<if test="row.meifurikana != null">
+MEIFURIKANA = #{row.meifurikana,jdbcType=VARCHAR},
+</if>
+<if test="row.seibetu != null">
+SEIBETU = #{row.seibetu,jdbcType=INTEGER},
+</if>
+<if test="row.kokuseki != null">
+KOKUSEKI = #{row.kokuseki,jdbcType=VARCHAR},
+</if>
+<if test="row.tanjyoubi != null">
+TANJYOUBI = #{row.tanjyoubi,jdbcType=DATE},
+</if>
+<if test="row.syokugyou != null">
+SYOKUGYOU = #{row.syokugyou,jdbcType=VARCHAR},
+</if>
+<if test="row.kinmusaki != null">
+KINMUSAKI = #{row.kinmusaki,jdbcType=VARCHAR},
+</if>
+<if test="row.yubinbango != null">
+YUBINBANGO = #{row.yubinbango,jdbcType=VARCHAR},
+</if>
+<if test="row.jusyo != null">
+JUSYO = #{row.jusyo,jdbcType=VARCHAR},
+</if>
+<if test="row.denwabango != null">
+DENWABANGO = #{row.denwabango,jdbcType=VARCHAR},
+</if>
+<if test="row.mail != null">
+MAIL = #{row.mail,jdbcType=VARCHAR},
+</if>
+<if test="row.mibunsyoumesyo != null">
+MIBUNSYOUMESYO = #{row.mibunsyoumesyo,jdbcType=VARCHAR},
+</if>
+<if test="row.kinkyurenrakusaki != null">
+KINKYURENRAKUSAKI = #{row.kinkyurenrakusaki,jdbcType=VARCHAR},
+</if>
+<if test="row.kinkyurenrakudenwa != null">
+KINKYURENRAKUDENWA = #{row.kinkyurenrakudenwa,jdbcType=VARCHAR},
+</if>
+<if test="row.ronrisakujyoFlag != null">
+RONRISAKUJYO_FLAG = #{row.ronrisakujyoFlag,jdbcType=INTEGER},
+</if>
+</set>
+<if test="example != null">
+<include refid="Update_By_Example_Where_Clause" />
+</if>
+</update>
+<update id="updateByExample" parameterType="map">
+
+update karinushi
+set KARINUSHI_ID = #{row.karinushiId,jdbcType=INTEGER},
+KARINUSHIMEI = #{row.karinushimei,jdbcType=VARCHAR},
+MEIFURIKANA = #{row.meifurikana,jdbcType=VARCHAR},
+SEIBETU = #{row.seibetu,jdbcType=INTEGER},
+KOKUSEKI = #{row.kokuseki,jdbcType=VARCHAR},
+TANJYOUBI = #{row.tanjyoubi,jdbcType=DATE},
+SYOKUGYOU = #{row.syokugyou,jdbcType=VARCHAR},
+KINMUSAKI = #{row.kinmusaki,jdbcType=VARCHAR},
+YUBINBANGO = #{row.yubinbango,jdbcType=VARCHAR},
+JUSYO = #{row.jusyo,jdbcType=VARCHAR},
+DENWABANGO = #{row.denwabango,jdbcType=VARCHAR},
+MAIL = #{row.mail,jdbcType=VARCHAR},
+MIBUNSYOUMESYO = #{row.mibunsyoumesyo,jdbcType=VARCHAR},
+KINKYURENRAKUSAKI = #{row.kinkyurenrakusaki,jdbcType=VARCHAR},
+KINKYURENRAKUDENWA = #{row.kinkyurenrakudenwa,jdbcType=VARCHAR},
+RONRISAKUJYO_FLAG = #{row.ronrisakujyoFlag,jdbcType=INTEGER}
+<if test="example != null">
+<include refid="Update_By_Example_Where_Clause" />
+</if>
+</update>
+<update id="updateByPrimaryKeySelective" parameterType="com.example.demo.entity.karinushi.Karinushi">
+
+update karinushi
+<set>
+<if test="karinushimei != null">
+KARINUSHIMEI = #{karinushimei,jdbcType=VARCHAR},
+</if>
+<if test="meifurikana != null">
+MEIFURIKANA = #{meifurikana,jdbcType=VARCHAR},
+</if>
+<if test="seibetu != null">
+SEIBETU = #{seibetu,jdbcType=INTEGER},
+</if>
+<if test="kokuseki != null">
+KOKUSEKI = #{kokuseki,jdbcType=VARCHAR},
+</if>
+<if test="tanjyoubi != null">
+TANJYOUBI = #{tanjyoubi,jdbcType=DATE},
+</if>
+<if test="syokugyou != null">
+SYOKUGYOU = #{syokugyou,jdbcType=VARCHAR},
+</if>
+<if test="kinmusaki != null">
+KINMUSAKI = #{kinmusaki,jdbcType=VARCHAR},
+</if>
+<if test="yubinbango != null">
+YUBINBANGO = #{yubinbango,jdbcType=VARCHAR},
+</if>
+<if test="jusyo != null">
+JUSYO = #{jusyo,jdbcType=VARCHAR},
+</if>
+<if test="denwabango != null">
+DENWABANGO = #{denwabango,jdbcType=VARCHAR},
+</if>
+<if test="mail != null">
+MAIL = #{mail,jdbcType=VARCHAR},
+</if>
+<if test="mibunsyoumesyo != null">
+MIBUNSYOUMESYO = #{mibunsyoumesyo,jdbcType=VARCHAR},
+</if>
+<if test="kinkyurenrakusaki != null">
+KINKYURENRAKUSAKI = #{kinkyurenrakusaki,jdbcType=VARCHAR},
+</if>
+<if test="kinkyurenrakudenwa != null">
+KINKYURENRAKUDENWA = #{kinkyurenrakudenwa,jdbcType=VARCHAR},
+</if>
+<if test="ronrisakujyoFlag != null">
+RONRISAKUJYO_FLAG = #{ronrisakujyoFlag,jdbcType=INTEGER},
+</if>
+</set>
+where KARINUSHI_ID = #{karinushiId,jdbcType=INTEGER}
+</update>
+<update id="updateByPrimaryKey" parameterType="com.example.demo.entity.karinushi.Karinushi">
+
+update karinushi
+set KARINUSHIMEI = #{karinushimei,jdbcType=VARCHAR},
+MEIFURIKANA = #{meifurikana,jdbcType=VARCHAR},
+SEIBETU = #{seibetu,jdbcType=INTEGER},
+KOKUSEKI = #{kokuseki,jdbcType=VARCHAR},
+TANJYOUBI = #{tanjyoubi,jdbcType=DATE},
+SYOKUGYOU = #{syokugyou,jdbcType=VARCHAR},
+KINMUSAKI = #{kinmusaki,jdbcType=VARCHAR},
+YUBINBANGO = #{yubinbango,jdbcType=VARCHAR},
+JUSYO = #{jusyo,jdbcType=VARCHAR},
+DENWABANGO = #{denwabango,jdbcType=VARCHAR},
+MAIL = #{mail,jdbcType=VARCHAR},
+MIBUNSYOUMESYO = #{mibunsyoumesyo,jdbcType=VARCHAR},
+KINKYURENRAKUSAKI = #{kinkyurenrakusaki,jdbcType=VARCHAR},
+KINKYURENRAKUDENWA = #{kinkyurenrakudenwa,jdbcType=VARCHAR},
+RONRISAKUJYO_FLAG = #{ronrisakujyoFlag,jdbcType=INTEGER}
+where KARINUSHI_ID = #{karinushiId,jdbcType=INTEGER}
+</update>
+</mapper>

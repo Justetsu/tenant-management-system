@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.nyukin.NyukinMapper">
+  <resultMap id="BaseResultMap" type="com.example.demo.entity.nyukin.Nyukin">
+    <!-- WARNING - @mbg.generated -->
+    <id column="NYUKIN_ID" jdbcType="INTEGER" property="nyukinId"/>
+    <result column="KEIYAKU_ID" jdbcType="INTEGER" property="keiyakuId"/>
+    <result column="SEIKYUBI" jdbcType="DATE" property="seikyubi"/>
+    <result column="NYUKINKANRYOUBI" jdbcType="DATE" property="nyukinkanryoubi"/>
+    <result column="NYUKINJYOUTAI" jdbcType="INTEGER" property="nyukinjyoutai"/>
+    <result column="NYUKINGETU" jdbcType="DATE" property="nyukingetu"/>
+    <result column="NYUKINGAKU" jdbcType="REAL" property="nyukingaku"/>
+    <result column="YATIN" jdbcType="REAL" property="yatin"/>
+    <result column="KANRIHI" jdbcType="REAL" property="kanrihi"/>
+    <result column="SYUZENTUMITATEKIN" jdbcType="REAL" property="syuzentumitatekin"/>
+    <result column="REIKIN" jdbcType="REAL" property="reikin"/>
+    <result column="SIKIKIN" jdbcType="REAL" property="sikikin"/>
+    <result column="SABISURYOUKIN" jdbcType="REAL" property="sabisuryoukin"/>
+    <result column="SONOTARYOUKIN" jdbcType="REAL" property="sonotaryoukin"/>
+    <result column="SONOTARYOUKINNAIYOU" jdbcType="REAL" property="sonotaryoukinnaiyou"/>
+    <result column="SEISOUHI" jdbcType="REAL" property="seisouhi"/>
+    <result column="RONRISAKUJYO_FLAG" jdbcType="INTEGER" property="ronrisakujyoFlag"/>
+  </resultMap>
+
+  <sql id="Example_Where_Clause">
+    <!-- WARNING - @mbg.generated -->
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">and ${criterion.condition}</when>
+                <when test="criterion.singleValue">and ${criterion.condition} #{criterion.value}</when>
+                <when test="criterion.betweenValue">and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}</when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" separator="," close=")">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+
+  <sql id="Update_By_Example_Where_Clause">
+    <!-- WARNING - @mbg.generated -->
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">and ${criterion.condition}</when>
+                <when test="criterion.singleValue">and ${criterion.condition} #{criterion.value}</when>
+                <when test="criterion.betweenValue">and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}</when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" separator="," close=")">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+
+  <sql id="Base_Column_List">
+    <!-- WARNING - @mbg.generated -->
+    NYUKIN_ID, KEIYAKU_ID, SEIKYUBI, NYUKINKANRYOUBI, NYUKINJYOUTAI, NYUKINGETU, NYUKINGAKU,
+    YATIN, KANRIHI, SYUZENTUMITATEKIN, REIKIN, SIKIKIN, SABISURYOUKIN, SONOTARYOUKIN,
+    SONOTARYOUKINNAIYOU, SEISOUHI, RONRISAKUJYO_FLAG
+  </sql>
+
+  <select id="selectByExample" parameterType="com.example.demo.entity.nyukin.NyukinExample" resultMap="BaseResultMap">
+    <!-- WARNING - @mbg.generated -->
+    select
+    <if test="distinct">distinct</if>
+    <include refid="Base_Column_List"/>
+    from nyukin
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause"/>
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    <!-- WARNING - @mbg.generated -->
+    select <include refid="Base_Column_List"/> from nyukin
+    where NYUKIN_ID = #{nyukinId,jdbcType=INTEGER}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    <!-- WARNING - @mbg.generated -->
+    delete from nyukin
+    where NYUKIN_ID = #{nyukinId,jdbcType=INTEGER}
+  </delete>
+
+  <delete id="deleteByExample" parameterType="com.example.demo.entity.nyukin.NyukinExample">
+    <!-- WARNING - @mbg.generated -->
+    delete from nyukin
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause"/>
+    </if>
+  </delete>
+
+  <insert id="insert" parameterType="com.example.demo.entity.nyukin.Nyukin">
+    <!-- WARNING - @mbg.generated -->
+    insert into nyukin (
+      NYUKIN_ID, KEIYAKU_ID, SEIKYUBI,
+      NYUKINKANRYOUBI, NYUKINJYOUTAI, NYUKINGETU,
+      NYUKINGAKU, YATIN, KANRIHI,
+      SYUZENTUMITATEKIN, REIKIN, SIKIKIN,
+      SABISURYOUKIN, SONOTARYOUKIN, SONOTARYOUKINNAIYOU,
+      SEISOUHI, RONRISAKUJYO_FLAG
+    ) values (
+      #{nyukinId,jdbcType=INTEGER}, #{keiyakuId,jdbcType=INTEGER}, #{seikyubi,jdbcType=DATE},
+      #{nyukinkanryoubi,jdbcType=DATE}, #{nyukinjyoutai,jdbcType=INTEGER}, #{nyukingetu,jdbcType=DATE},
+      #{nyukingaku,jdbcType=REAL}, #{yatin,jdbcType=REAL}, #{kanrihi,jdbcType=REAL},
+      #{syuzentumitatekin,jdbcType=REAL}, #{reikin,jdbcType=REAL}, #{sikikin,jdbcType=REAL},
+      #{sabisuryoukin,jdbcType=REAL}, #{sonotaryoukin,jdbcType=REAL}, #{sonotaryoukinnaiyou,jdbcType=REAL},
+      #{seisouhi,jdbcType=REAL}, #{ronrisakujyoFlag,jdbcType=INTEGER}
+    )
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.example.demo.entity.nyukin.Nyukin">
+    <!-- WARNING - @mbg.generated -->
+    insert into nyukin
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="nyukinId != null">NYUKIN_ID,</if>
+      <if test="keiyakuId != null">KEIYAKU_ID,</if>
+      <if test="seikyubi != null">SEIKYUBI,</if>
+      <if test="nyukinkanryoubi != null">NYUKINKANRYOUBI,</if>
+      <if test="nyukinjyoutai != null">NYUKINJYOUTAI,</if>
+      <if test="nyukingetu != null">NYUKINGETU,</if>
+      <if test="nyukingaku != null">NYUKINGAKU,</if>
+      <if test="yatin != null">YATIN,</if>
+      <if test="kanrihi != null">KANRIHI,</if>
+      <if test="syuzentumitatekin != null">SYUZENTUMITATEKIN,</if>
+      <if test="reikin != null">REIKIN,</if>
+      <if test="sikikin != null">SIKIKIN,</if>
+      <if test="sabisuryoukin != null">SABISURYOUKIN,</if>
+      <if test="sonotaryoukin != null">SONOTARYOUKIN,</if>
+      <if test="sonotaryoukinnaiyou != null">SONOTARYOUKINNAIYOU,</if>
+      <if test="seisouhi != null">SEISOUHI,</if>
+      <if test="ronrisakujyoFlag != null">RONRISAKUJYO_FLAG,</if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="nyukinId != null">#{nyukinId,jdbcType=INTEGER},</if>
+      <if test="keiyakuId != null">#{keiyakuId,jdbcType=INTEGER},</if>
+      <if test="seikyubi != null">#{seikyubi,jdbcType=DATE},</if>
+      <if test="nyukinkanryoubi != null">#{nyukinkanryoubi,jdbcType=DATE},</if>
+      <if test="nyukinjyoutai != null">#{nyukinjyoutai,jdbcType=INTEGER},</if>
+      <if test="nyukingetu != null">#{nyukingetu,jdbcType=DATE},</if>
+      <if test="nyukingaku != null">#{nyukingaku,jdbcType=REAL},</if>
+      <if test="yatin != null">#{yatin,jdbcType=REAL},</if>
+      <if test="kanrihi != null">#{kanrihi,jdbcType=REAL},</if>
+      <if test="syuzentumitatekin != null">#{syuzentumitatekin,jdbcType=REAL},</if>
+      <if test="reikin != null">#{reikin,jdbcType=REAL},</if>
+      <if test="sikikin != null">#{sikikin,jdbcType=REAL},</if>
+      <if test="sabisuryoukin != null">#{sabisuryoukin,jdbcType=REAL},</if>
+      <if test="sonotaryoukin != null">#{sonotaryoukin,jdbcType=REAL},</if>
+      <if test="sonotaryoukinnaiyou != null">#{sonotaryoukinnaiyou,jdbcType=REAL},</if>
+      <if test="seisouhi != null">#{seisouhi,jdbcType=REAL},</if>
+      <if test="ronrisakujyoFlag != null">#{ronrisakujyoFlag,jdbcType=INTEGER},</if>
+    </trim>
+  </insert>
+
+  <select id="countByExample" parameterType="com.example.demo.entity.nyukin.NyukinExample" resultType="java.lang.Long">
+    <!-- WARNING - @mbg.generated -->
+    select count(*) from nyukin
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause"/>
+    </if>
+  </select>
+
+  <update id="updateByExampleSelective" parameterType="map">
+    <!-- WARNING - @mbg.generated -->
+    update nyukin
+    <set>
+      <if test="row.nyukinId != null">NYUKIN_ID = #{row.nyukinId,jdbcType=INTEGER},</if>
+      <if test="row.keiyakuId != null">KEIYAKU_ID = #{row.keiyakuId,jdbcType=INTEGER},</if>
+      <if test="row.seikyubi != null">SEIKYUBI = #{row.seikyubi,jdbcType=DATE},</if>
+      <if test="row.nyukinkanryoubi != null">NYUKINKANRYOUBI = #{row.nyukinkanryoubi,jdbcType=DATE},</if>
+      <if test="row.nyukinjyoutai != null">NYUKINJYOUTAI = #{row.nyukinjyoutai,jdbcType=INTEGER},</if>
+      <if test="row.nyukingetu != null">NYUKINGETU = #{row.nyukingetu,jdbcType=DATE},</if>
+      <if test="row.nyukingaku != null">NYUKINGAKU = #{row.nyukingaku,jdbcType=REAL},</if>
+      <if test="row.yatin != null">YATIN = #{row.yatin,jdbcType=REAL},</if>
+      <if test="row.kanrihi != null">KANRIHI = #{row.kanrihi,jdbcType=REAL},</if>
+      <if test="row.syuzentumitatekin != null">SYUZENTUMITATEKIN = #{row.syuzentumitatekin,jdbcType=REAL},</if>
+      <if test="row.reikin != null">REIKIN = #{row.reikin,jdbcType=REAL},</if>
+      <if test="row.sikikin != null">SIKIKIN = #{row.sikikin,jdbcType=REAL},</if>
+      <if test="row.sabisuryoukin != null">SABISURYOUKIN = #{row.sabisuryoukin,jdbcType=REAL},</if>
+      <if test="row.sonotaryoukin != null">SONOTARYOUKIN = #{row.sonotaryoukin,jdbcType=REAL},</if>
+      <if test="row.sonotaryoukinnaiyou != null">SONOTARYOUKINNAIYOU = #{row.sonotaryoukinnaiyou,jdbcType=REAL},</if>
+      <if test="row.seisouhi != null">SEISOUHI = #{row.seisouhi,jdbcType=REAL},</if>
+      <if test="row.ronrisakujyoFlag != null">RONRISAKUJYO_FLAG = #{row.ronrisakujyoFlag,jdbcType=INTEGER},</if>
+    </set>
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause"/>
+    </if>
+  </update>
+
+  <update id="updateByExample" parameterType="map">
+    <!-- WARNING - @mbg.generated -->
+    update nyukin
+    set NYUKIN_ID = #{row.nyukinId,jdbcType=INTEGER},
+      KEIYAKU_ID = #{row.keiyakuId,jdbcType=INTEGER},
+      SEIKYUBI = #{row.seikyubi,jdbcType=DATE},
+      NYUKINKANRYOUBI = #{row.nyukinkanryoubi,jdbcType=DATE},
+      NYUKINJYOUTAI = #{row.nyukinjyoutai,jdbcType=INTEGER},
+      NYUKINGETU = #{row.nyukingetu,jdbcType=DATE},
+      NYUKINGAKU = #{row.nyukingaku,jdbcType=REAL},
+      YATIN = #{row.yatin,jdbcType=REAL},
+      KANRIHI = #{row.kanrihi,jdbcType=REAL},
+      SYUZENTUMITATEKIN = #{row.syuzentumitatekin,jdbcType=REAL},
+      REIKIN = #{row.reikin,jdbcType=REAL},
+      SIKIKIN = #{row.sikikin,jdbcType=REAL},
+      SABISURYOUKIN = #{row.sabisuryoukin,jdbcType=REAL},
+      SONOTARYOUKIN = #{row.sonotaryoukin,jdbcType=REAL},
+      SONOTARYOUKINNAIYOU = #{row.sonotaryoukinnaiyou,jdbcType=REAL},
+      SEISOUHI = #{row.seisouhi,jdbcType=REAL},
+      RONRISAKUJYO_FLAG = #{row.ronrisakujyoFlag,jdbcType=INTEGER}
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause"/>
+    </if>
+  </update>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.entity.nyukin.Nyukin">
+    <!-- WARNING - @mbg.generated -->
+    update nyukin
+    <set>
+      <if test="keiyakuId != null">KEIYAKU_ID = #{keiyakuId,jdbcType=INTEGER},</if>
+      <if test="seikyubi != null">SEIKYUBI = #{seikyubi,jdbcType=DATE},</if>
+      <if test="nyukinkanryoubi != null">NYUKINKANRYOUBI = #{nyukinkanryoubi,jdbcType=DATE},</if>
+      <if test="nyukinjyoutai != null">NYUKINJYOUTAI = #{nyukinjyoutai,jdbcType=INTEGER},</if>
+      <if test="nyukingetu != null">NYUKINGETU = #{nyukingetu,jdbcType=DATE},</if>
+      <if test="nyukingaku != null">NYUKINGAKU = #{nyukingaku,jdbcType=REAL},</if>
+      <if test="yatin != null">YATIN = #{yatin,jdbcType=REAL},</if>
+      <if test="kanrihi != null">KANRIHI = #{kanrihi,jdbcType=REAL},</if>
+      <if test="syuzentumitatekin != null">SYUZENTUMITATEKIN = #{syuzentumitatekin,jdbcType=REAL},</if>
+      <if test="reikin != null">REIKIN = #{reikin,jdbcType=REAL},</if>
+      <if test="sikikin != null">SIKIKIN = #{sikikin,jdbcType=REAL},</if>
+      <if test="sabisuryoukin != null">SABISURYOUKIN = #{sabisuryoukin,jdbcType=REAL},</if>
+      <if test="sonotaryoukin != null">SONOTARYOUKIN = #{sonotaryoukin,jdbcType=REAL},</if>
+      <if test="sonotaryoukinnaiyou != null">SONOTARYOUKINNAIYOU = #{sonotaryoukinnaiyou,jdbcType=REAL},</if>
+      <if test="seisouhi != null">SEISOUHI = #{seisouhi,jdbcType=REAL},</if>
+      <if test="ronrisakujyoFlag != null">RONRISAKUJYO_FLAG = #{ronrisakujyoFlag,jdbcType=INTEGER},</if>
+    </set>
+    where NYUKIN_ID = #{nyukinId,jdbcType=INTEGER}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.entity.nyukin.Nyukin">
+    <!-- WARNING - @mbg.generated -->
+    update nyukin
+    set KEIYAKU_ID = #{keiyakuId,jdbcType=INTEGER},
+      SEIKYUBI = #{seikyubi,jdbcType=DATE},
+      NYUKINKANRYOUBI = #{nyukinkanryoubi,jdbcType=DATE},
+      NYUKINJYOUTAI = #{nyukinjyoutai,jdbcType=INTEGER},
+      NYUKINGETU = #{nyukingetu,jdbcType=DATE},
+      NYUKINGAKU = #{nyukingaku,jdbcType=REAL},
+      YATIN = #{yatin,jdbcType=REAL},
+      KANRIHI = #{kanrihi,jdbcType=REAL},
+      SYUZENTUMITATEKIN = #{syuzentumitatekin,jdbcType=REAL},
+      REIKIN = #{reikin,jdbcType=REAL},
+      SIKIKIN = #{sikikin,jdbcType=REAL},
+      SABISURYOUKIN = #{sabisuryoukin,jdbcType=REAL},
+      SONOTARYOUKIN = #{sonotaryoukin,jdbcType=REAL},
+      SONOTARYOUKINNAIYOU = #{sonotaryoukinnaiyou,jdbcType=REAL},
+      SEISOUHI = #{seisouhi,jdbcType=REAL},
+      RONRISAKUJYO_FLAG = #{ronrisakujyoFlag,jdbcType=INTEGER}
+    where NYUKIN_ID = #{nyukinId,jdbcType=INTEGER}
+  </update>
+</mapper>
